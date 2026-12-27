@@ -30,7 +30,7 @@ nav{gap:26px;font-size:.94rem;font-weight:600}
 .link,.btn,.tag{gap:8px}
 .hero{margin:38px 0 25px;gap:18px}
 h1,h2,p{margin:0}
-h1{font-size:clamp(2.1rem,4.4vw,3.45rem);letter-spacing:-.055em;line-height:1.07}
+h1{font-size:clamp(2.1rem,4.4vw,3.45rem);letter-spacing:-.045em;line-height:1.07}
 h1 span{color:var(--blue)}
 .hero p{margin-top:10px;font-size:1.1rem;color:var(--sub)}
 .controls{gap:10px;flex-shrink:0}
@@ -40,7 +40,7 @@ h1 span{color:var(--blue)}
 .board,.card,dialog{background:white;border:1px solid var(--edge);border-radius:18px;box-shadow:0 3px 8px #25416d06,0 1px 2px #23416805}
 .board{overflow:hidden}
 .map{padding:0 28px;background-image:radial-gradient(#dce3ee .85px,transparent .95px);background-position:center top;background-size:17px 17px}
-.lane{display:grid;grid-template-columns:118px minmax(0,1fr) 122px;gap:15px;align-items:center;padding:24px 0 21px;--route:var(--blue);--wash:#edf2fe}
+.lane{display:grid;grid-template-columns:118px minmax(0,1fr) 9.25rem;gap:15px;align-items:center;padding:24px 0 21px;--route:var(--blue);--wash:#edf2fe}
 .lane+.lane{border-top:1px dashed #c6d1e0}
 .pass{--route:var(--green);--wash:#def6ed}
 .deny{--route:var(--red);--wash:#ffebe8}
@@ -106,7 +106,7 @@ dialog a{color:var(--blue);font-weight:600;display:inline-block;margin-top:20px}
 @media(min-width:931px){.lane{min-height:165px}.card{min-height:191px}}
 @media(max-width:1010px){
  .hero{margin-top:30px}.hero p{font-size:1rem}
- .map{padding:0 20px}.lane{grid-template-columns:104px minmax(0,1fr) 117px;gap:10px}
+ .map{padding:0 20px}.lane{grid-template-columns:104px minmax(0,1fr) 9.25rem;gap:10px}
  .card{padding:20px}.below{grid-template-columns:1fr 1.15fr;gap:14px}
  .rule code{margin-left:2px}.switch button{padding:6px 9px;min-width:58px}
 }
