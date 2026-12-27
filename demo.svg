@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="700" fill="#102038" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">netlab | Two routes to one mock site</title>
+<desc id="desc">The simulated firewall checks the first destination. It blocks a direct request to port 9001 with HTTP 403. It allows port 9100, where the relay makes a new request to port 9001 and receives HTTP 200.</desc>
+<style>
+.m{font:400 23px 'DM Mono',monospace;fill:#53647a}
+.r{fill:#bf3a2e}.g{fill:#00775b}
+.p{opacity:0;stroke:white;stroke-width:3;animation:move 7s linear infinite}
+@keyframes move{0%,18%,100%{opacity:0}2%,16%{opacity:1}0%{transform:translateX(0)}18%,100%{transform:translateX(169px)}}
+@media (prefers-reduced-motion:reduce){.p{animation:none}}
+</style>
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle r="1.2" cx="7" cy="7" fill="#e6eaed"/></pattern>
+<rect id="box" width="80" height="80" x="-40" y="-40" rx="18"/>
+<g id="mac" stroke="#284ee9" fill="#ebefff">
+<use xlink:href="#box"/><rect x="-23" y="-18" width="46" height="31" rx="3"/>
+<path d="M-27 19h54M-12-9l6 6-6 6M-1 3H9" fill="none"/>
+</g>
+<g id="wall"><use xlink:href="#box"/><rect x="-23" y="-18" width="46" height="36" rx="3"/>
+<path d="M-23-6h46M-23 6h46M0-18v12M0 6v12M-11-6V6M11-6V6"/></g>
+<g id="site"><use xlink:href="#box"/><rect x="-22" y="-19" width="44" height="38" rx="4"/>
+<path d="M-22-8h44M-15-13h.3M-9-13h.3M-12 2h23M-12 10H2"/></g>
+<g id="rack"><rect x="-22" y="-8" width="44" height="16" rx="3"/><path d="M-13 0h1M4 0h9"/></g>
+</defs>
+<rect width="1280" height="820" rx="22" fill="#f5f7f3"/>
+<path d="M56 66l13-27M69 66l13-27M82 66l13-27" stroke="#284ee9" stroke-width="7"/>
+<text x="112" y="65" font-size="38">netlab</text>
+<text x="1226" y="62" text-anchor="end" class="m">github.com/vivekmavilla/netlab</text>
+<text x="52" y="156" font-size="61" letter-spacing="-1.5">Why does one request get blocked?</text>
+<text x="55" y="217" font-size="30" font-weight="400">The mock site runs on port 9001. The simulated firewall blocks that port.</text>
+<rect x="52" y="253" width="1176" height="386" rx="24" fill="white" stroke="#d9e0e4" stroke-width="2"/>
+<rect x="59" y="260" width="1162" height="372" rx="17" fill="url(#grid)"/>
+<path d="M85 445h1110" stroke="#e0e5e9" stroke-width="2"/>
+<g text-anchor="middle">
+<g stroke-width="3">
+<use xlink:href="#mac" x="126" y="332"/>
+<use xlink:href="#mac" x="126" y="527"/>
+<use xlink:href="#wall" x="416" y="332" stroke="#bf3a2e" fill="#ffe4dc"/>
+<use xlink:href="#site" x="988" y="332" stroke="#53647a" fill="#f5f7f3"/>
+<g stroke="#00775b" fill="#d4f4e8">
+<use xlink:href="#wall" x="416" y="527"/>
+<use xlink:href="#box" x="708" y="527"/>
+<use xlink:href="#rack" x="708" y="515"/>
+<use xlink:href="#rack" x="708" y="539"/>
+<use xlink:href="#site" x="988" y="527"/>
+</g>
+<path d="M460 332H580M833 332H938" stroke="#bac6ce" stroke-dasharray="6 9"/>
+<circle cx="495" cy="332" r="17" fill="#bf3a2e"/>
+<path d="M489 326l12 12M501 326l-12 12" stroke="white"/>
+<g fill="none" stroke-width="4">
+<path d="M170 332H366m-9-7 9 7-9 7" stroke="#bf3a2e"/>
+<path d="M170 527H366m-9-7 9 7-9 7M460 527H658m-9-7 9 7-9 7M752 527H938m-9-7 9 7-9 7" stroke="#00775b"/>
+</g>
+</g>
+<circle class="p r" cx="179" cy="332" r="10"/>
+<circle class="p g" cx="179" cy="527" r="10" style="animation-delay:1.9s"/>
+<circle class="p g" cx="469" cy="527" r="10" style="animation-delay:3.3s"/>
+<circle class="p g" cx="757" cy="527" r="10" style="animation-delay:4.7s"/>
+<g class="r">
+<text x="271" y="315" class="m r">port 9001</text>
+<text x="708" y="341" font-size="24">Request stops</text>
+<text x="1137" y="340" font-size="50">403</text><text x="1137" y="373" font-size="23">Blocked</text>
+</g>
+<g class="g">
+<text x="271" y="510" class="m g">port 9100</text>
+<text x="562" y="509" font-size="23">Allowed</text>
+<text x="848" y="510" class="m g">port 9001</text>
+<text x="1137" y="535" font-size="50">200</text><text x="1137" y="568" font-size="23">OK</text>
+</g>
+<text x="126" y="410">Direct</text><text x="416" y="410">Firewall</text><text x="988" y="410" fill="#53647a">Mock site</text>
+<text x="126" y="605">Via relay</text><text x="416" y="605">Firewall</text><text x="708" y="605">Relay</text><text x="988" y="605">Mock site</text>
+</g>
+<text x="54" y="704" font-size="34">The firewall checks only the first destination.</text>
+<text x="55" y="775" font-size="28" font-weight="400" font-family="monospace"><tspan fill="#284ee9">$</tspan> python3 lab.py</text>
+<text x="1225" y="774" class="m" text-anchor="end">One Python file  /  Runs on localhost</text>
+</svg>
