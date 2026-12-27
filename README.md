@@ -1,92 +1,67 @@
-# netlab: watch a firewall block a site, then watch a tunnel beat it
+# netlab
 
-A tiny, self-contained "internet" that runs entirely on your own laptop. It
-recreates what a blocked WiFi actually does to a website, so you can see every
-step with your own eyes. One Python file, no accounts, no servers to rent, and
-it never touches any real network.
+**Two requests, one mock website. Why does the firewall block only one?**
 
-It started as a real investigation. On a cafe WiFi, YouTube would not load but
-Google would. Using only `curl` and `dig`, the block turned out to be neither a
-DNS trick nor name filtering: the firewall was dropping traffic to YouTube's
-**IP addresses**, taken from a list of site names. Google sat on the same
-address ranges at different numbers and sailed through. netlab rebuilds that
-exact setup so anyone can reproduce it safely.
+[**Try the interactive demo**](https://vivekmavilla.github.io/netlab/) · [Run it with Python](#run-it-with-python) · [Read the source](lab.py)
 
-## The idea in one picture
+[![The firewall blocks a direct request to port 9001 with HTTP 403. It allows the relay on port 9100, which fetches the same page and returns HTTP 200.](demo.svg)](https://vivekmavilla.github.io/netlab/)
 
+On café Wi-Fi, Google loaded but YouTube didn’t. I built netlab to explore one possible explanation. What happens when a firewall checks only the next destination?
+
+## Try it in your browser
+
+1. Select **Run demo** to watch both routes, or **Step** to follow one decision at a time.
+2. Leave the mock site blocked. Predict what will happen if you also block the relay, then try it.
+3. Open **Event log** to check your reasoning, or try the four goals under **Challenge**.
+
+The [browser demo](https://vivekmavilla.github.io/netlab/) simulates every step on the page. It sends no test traffic and changes no network settings. After cloning the repo, you can also open [docs/index.html](docs/index.html) offline.
+
+## Run it with Python
+
+With Git and Python 3.7 or later installed, run these commands in a terminal. The script uses only the Python standard library.
+
+```sh
+git clone https://github.com/vivekmavilla/netlab.git
+cd netlab
+python3 lab.py
 ```
-  Blocked, the normal way:
-    laptop ---> firewall ---> YouTube
-                   |
-                   x  firewall sees YouTube's address on its block list, drops it
 
-  Through the tunnel:
-    laptop ---> firewall ---> tunnel ---> YouTube
-                   |             |
-                   ok            unwraps the sealed address and fetches it
-    firewall sees only the tunnel's address, which is not on the list
-```
+The script starts four HTTP servers on `127.0.0.1` and runs three tests. The mock Google page adds a control to the two routes shown in the browser.
 
-A tunnel does not hide the address. It wraps the real request inside another one
-addressed somewhere the firewall allows. The firewall reads only the outer
-address. This is how every VPN works.
-
-## The cast
-
-Everything runs on `127.0.0.1` (your own machine). Each piece gets its own port,
-and a port plays the part of a street address.
-
-| Piece | Port | Role |
+| Request | Destination the firewall checks | Expected result |
 | --- | --- | --- |
-| YouTube | 9001 | The site the firewall blocks |
-| Google | 9002 | A site the firewall allows |
-| Firewall | 8888 | Your only way out, like a cafe router |
-| Tunnel | 9100 | A server whose address the firewall does not block |
+| Mock Google, direct | Site on port `9002` | **200 OK** |
+| Mock YouTube, direct | Site on port `9001` | **403 Forbidden** |
+| Mock YouTube via relay | Relay on port `9100` | **200 OK** |
 
-## Run it
+<details>
+<summary>Replay the requests from a second terminal</summary>
 
-    python3 lab.py
+Leave the script running in the first terminal.
 
-It starts the four servers and runs three tests: Google loads, YouTube is
-blocked, and YouTube through the tunnel loads. Leave it running and try the same
-thing by hand in another terminal window:
+```sh
+# Mock Google
+curl -i "http://127.0.0.1:8888/send?to=9002"
 
-    # YouTube, straight at its address: blocked
-    curl -s "http://127.0.0.1:8888/send?to=9001"
+# Mock YouTube
+curl -i "http://127.0.0.1:8888/send?to=9001"
 
-    # Google, through the same firewall: allowed
-    curl -s "http://127.0.0.1:8888/send?to=9002"
+# Mock YouTube via the local relay
+curl -i "http://127.0.0.1:8888/send?to=9100" -H "X-Wrapped: $(printf 9001 | base64)"
+```
 
-    # YouTube through the tunnel, its address sealed so the firewall cannot read it
-    curl -s "http://127.0.0.1:8888/send?to=9100" -H "X-Wrapped: $(printf 9001 | base64)"
+</details>
 
-Needs only Python 3, which macOS and Linux already have.
+Press **Ctrl+C** in the first terminal to stop the servers.
 
-## What each test proves
+## Why the relay works
 
-1. The firewall decides purely by address, not by the site's name.
-2. The block happens before any content is exchanged.
-3. Wrapping the address lets the request through, because the firewall only ever
-   sees the tunnel it is allowed to reach.
+Each test starts at the simulated firewall on port `8888`. It checks the `to` field against a block list. For a direct request, the destination is `9001`. For the relay route, the destination is `9100`. Once the firewall allows that request, the relay fetches the page on `9001` without going back through the firewall.
 
-## Honest limits
+The Python demo calls the destination “sealed.” **Base64 is reversible encoding.** Anyone can decode the `X-Wrapped` header. The relay works because this firewall ignores that header.
 
-This is a teaching model, not a real VPN.
-
-- The "encryption" is base64, which only stands in for the real thing so you can
-  watch the address get sealed and opened.
-- A real tunnel needs a server that sits outside the blocked network. On one
-  machine there is no "outside," so the tunnel here is a stand-in.
-- Real firewalls also spot tunnels by their traffic pattern or by blocking known
-  tunnel addresses. That back-and-forth is a whole field of its own.
-
-## Please use it on your own network
-
-netlab runs only on your own laptop and is meant for learning how blocks and
-tunnels work. Getting around a block on a network you do not own, such as an
-employer's or a cafe's, can break their rules even when the trick runs on your
-side. Build the firewall, then beat your own firewall. That is the fun part.
+The port numbers stand in for addresses. The HTTP 403 models a refusal. This teaching model provides no VPN protection and makes no changes to your router. Keep the Python servers on localhost.
 
 ## License
 
-MIT
+[MIT](LICENSE)
